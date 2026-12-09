@@ -2,9 +2,14 @@ import { useEffect, useRef, useState } from "react";
 
 export const Todo = () => {
   let [input, setInput] = useState("");
-  let [todos, setTodos] = useState([]);
+  let [todos, setTodos] = useState(
+    JSON.parse(localStorage.getItem("Todos")) || [],
+  );
   let [id, setId] = useState(0);
   let inputRef = useRef(null);
+  useEffect(() => {
+    localStorage.setItem("Todos", JSON.stringify(todos));
+  }, [todos]);
 
   useEffect(() => {
     inputRef.current.focus();
@@ -23,7 +28,10 @@ export const Todo = () => {
         onSubmit={(e) => {
           e.preventDefault();
           if (!input.trim()) return;
-          setTodos((prev) => [...prev, { input: input, id: id }]);
+          setTodos((prev) => [
+            ...prev,
+            { input: input, id: id, isChecked: false },
+          ]);
           setId((prev) => prev + 1);
           setInput("");
         }}
@@ -44,9 +52,24 @@ export const Todo = () => {
       </div>
 
       <ul className="todo-list">
-        {todos.map(({ input, id }) => (
+        {todos.map(({ input, id, isChecked }) => (
           <li className="todo-item" key={id} id={id}>
-            <span className="task-dot"></span>
+            <input
+              type="checkbox"
+              className="task-check"
+              id={id}
+              checked={isChecked}
+              aria-label="Mark task as done"
+              onChange={(e) => {
+                setTodos((prev) => {
+                  return prev.map(({ input, id, isChecked }) => {
+                    if (Number(e.target.id) !== id)
+                      return { input: input, isChecked: isChecked, id: id };
+                    return { input: input, isChecked: !isChecked, id: id };
+                  });
+                });
+              }}
+            />
             <span className="task-text">{input}</span>
             <button
               className="delete-btn"

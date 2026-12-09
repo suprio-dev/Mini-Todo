@@ -192,13 +192,66 @@ body {
   transform: translateY(-1px);
 }
 
-.todo-container .task-dot {
-  width: 10px;
-  height: 10px;
+/* ================= CHECKBOX ================= */
+.todo-container .task-check {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
   flex-shrink: 0;
-  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+  background: #0e0b16;
+  border: 2px solid #4a3d6b;
+  border-radius: 7px;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.todo-container .task-check:hover {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.15);
+}
+
+.todo-container .task-check:active {
+  transform: scale(0.9);
+}
+
+.todo-container .task-check:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
+}
+
+.todo-container .task-check:checked {
   background: #c084fc;
-  box-shadow: 0 0 10px rgba(192, 132, 252, 0.55);
+  border-color: #c084fc;
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+}
+
+/* tick mark */
+.todo-container .task-check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 11px;
+  border: solid #1a0b2e;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.todo-container .task-check:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* done state: text er upor effect */
+.todo-container .task-check:checked ~ .task-text {
+  color: #8b82a3;
+  text-decoration: line-through;
+  text-decoration-color: #c084fc;
 }
 
 .todo-container .task-text {
@@ -301,5 +354,58 @@ body {
   .todo-container .todo-form button {
     height: 54px;
     width: 100%;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 520px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .todo-container {
+    padding: 24px 16px;
+    border-radius: 24px;
+  }
+
+  .todo-container .todo-header h3 {
+    font-size: 28px;
+  }
+
+  .todo-container .todo-header p {
+    font-size: 14px;
+  }
+
+  .todo-container .todo-form {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .todo-container .todo-form input {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 52px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .todo-container .todo-form button {
+    flex: 0 0 auto;
+    width: auto;
+    height: 52px;
+    padding: 0 16px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .todo-container .todo-item {
+    padding: 12px 12px 12px 14px;
+  }
+
+  .todo-container .task-text {
+    font-size: 15px;
   }
 }
