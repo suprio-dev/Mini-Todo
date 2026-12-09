@@ -1,4 +1,4 @@
-# Minji Todo ✦
+# Mini-Todo ✦
 
 A clean and modern Todo application built with **React** and **Vite** to make everyday task management simple and organized.
 
@@ -32,13 +32,13 @@ Follow these steps to run the project locally.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/suprio-dev/minji-todo.git
+   git clone https://github.com/suprio-dev/Mini-Todo.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd minji-todo
+   cd Mini-Todo
    ```
 
 3. Install dependencies:
@@ -55,22 +55,16 @@ Follow these steps to run the project locally.
 
 5. Open the local URL provided by Vite in your browser.
 
-## 📁 Project Structure
-
-```text
-minji-todo/
-├── public/
-├── src/
-│   ├── components/
-│   ├── App.jsx
-│   ├── App.css
-│   └── main.jsx
-├── index.html
-├── package.json
-└── vite.config.js
-```
-
 ## 🎯 Purpose
 
 Built as a hands-on React project to practice component-based development, state management with `useState`, DOM references with `useRef`, and side effects with `useEffect`.
 
+## 👨‍💻 Author
+
+**Suprio Adhikary**
+
+- GitHub: [@suprio-dev](https://github.com/suprio-dev)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
