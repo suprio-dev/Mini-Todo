@@ -719,3 +719,155 @@ body {
     display: none;
   }
 }
+
+
+/* ================= FORM ================= */
+
+.todo-container .todo-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.todo-container .todo-input-group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.todo-container .todo-input-group input {
+  display: block;
+  width: 100%;
+  height: 66px;
+  flex: none;
+  min-width: 0;
+  padding: 0 20px;
+  font-size: 16px;
+  font-family: inherit;
+  color: #f5f3ff;
+  background: #0e0b16;
+  border: 1px solid #2b2440;
+  border-radius: 16px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-container .todo-input-group input::placeholder {
+  color: #7d7396;
+}
+
+.todo-container .todo-input-group input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+
+.todo-container .todo-form > button {
+  flex: 0 0 auto;
+  height: 66px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #1a0b2e;
+  background: #c084fc;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.todo-container .todo-form > button:hover {
+  background: #d8a8ff;
+  transform: translateY(-1px);
+}
+
+.todo-container .todo-form > button:active {
+  transform: scale(0.97);
+}
+
+/* ================= CHARACTER COUNTER ================= */
+
+.character-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.character-progress {
+  width: 100%;
+  height: 4px;
+  background: #2b2440;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.character-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a855f7, #c084fc);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+
+.character-count {
+  align-self: flex-end;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #8b82a3;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 520px) {
+  .todo-container {
+    padding: 24px 16px;
+    border-radius: 24px;
+  }
+
+  .todo-container .todo-header h3 {
+    font-size: 28px;
+  }
+
+  .todo-container .todo-header p {
+    font-size: 14px;
+  }
+
+  .todo-container .todo-form {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .todo-container .todo-input-group {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .todo-container .todo-input-group input {
+    height: 52px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .todo-container .todo-form > button {
+    height: 52px;
+    padding: 0 16px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .todo-container .todo-item {
+    padding: 12px 12px 12px 14px;
+  }
+
+  .todo-container .task-text {
+    font-size: 15px;
+  }
+}

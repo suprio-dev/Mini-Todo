@@ -36,13 +36,30 @@ export const Todo = () => {
           setInput("");
         }}
       >
-        <input
-          type="text"
-          placeholder="What needs to be done?"
-          value={input}
-          ref={inputRef}
-          onInput={(e) => setInput(e.target.value)}
-        />
+        <div className="todo-input-group">
+          <input
+            type="text"
+            placeholder="What needs to be done?"
+            value={input}
+            ref={inputRef}
+            maxLength={80}
+            onInput={(e) => setInput(e.target.value)}
+          />
+
+          <div className="character-info">
+            <div className="character-progress">
+              <div
+                className="character-progress-fill"
+                style={{ width: `${(input.length / 80) * 100}%` }}
+              ></div>
+            </div>
+
+            <span className="character-count">
+              {input.length} / 80 characters
+            </span>
+          </div>
+        </div>
+
         <button type="submit">+ Add Task</button>
       </form>
 
@@ -110,25 +127,24 @@ export const Todo = () => {
             }}
           ></div>
         </div>
-        
       </div>
 
-      {/* condition ekhane: 100% hole true */}
       {todos.length > 0 &&
-  todos.filter(({ isChecked }) => isChecked === true).length === todos.length && (
-    <div className="celebration" role="status" aria-live="polite">
-      <div className="confetti-wrap" aria-hidden="true">
-        {[...Array(14)].map((_, i) => (
-          <span key={i} className="confetti" />
-        ))}
-      </div>
-      <span className="celebration-emoji">🎉</span>
-      <div className="celebration-text">
-        <strong>All tasks done!</strong>
-        <small>You crushed it today. Take a break 😎</small>
-      </div>
-    </div>
-  )}
+        todos.filter(({ isChecked }) => isChecked === true).length ===
+          todos.length && (
+          <div className="celebration" role="status" aria-live="polite">
+            <div className="confetti-wrap" aria-hidden="true">
+              {[...Array(14)].map((_, i) => (
+                <span key={i} className="confetti" />
+              ))}
+            </div>
+            <span className="celebration-emoji">🎉</span>
+            <div className="celebration-text">
+              <strong>All tasks done!</strong>
+              <small>You crushed it today. Take a break 😎</small>
+            </div>
+          </div>
+        )}
 
       <div className="todo-list-header">
         <h4>Your Tasks</h4>
