@@ -1,22 +1,42 @@
 # Mini-Todo ✦
 
-A clean and modern Todo application built with **React** and **Vite** to make everyday task management simple and organized.
+A clean, modern, and interactive Todo application built with **React** and **Vite** to make everyday task management simple, organized, and a little more fun. 🎉
+
 
 ## ✨ Features
 
-- **Add Tasks** – Quickly add new tasks to your list.
-- **Delete Tasks** – Remove tasks you no longer need.
-- **Dynamic Task Count** – Keep track of your total tasks.
-- **Input Validation** – Prevents adding empty tasks.
-- **Auto Focus** – Automatically focuses on the input field when the app loads.
-- **Responsive UI** – Clean interface with a modern dark theme.
+### 📝 Task Management
+- **Add Tasks** – Quickly add new tasks using the input field or by pressing Enter.
+- **Mark as Complete** – Tick a task's checkbox to mark it as done, and untick to bring it back.
+- **Delete Tasks** – Remove individual tasks you no longer need.
+- **Clear All** – Wipe the entire list in one click (the button only appears when there are tasks).
+
+### 📊 Progress Tracking
+- **Completed & Pending Stats** – Two colour-coded cards show how many tasks are done and how many are still pending.
+- **Animated Progress Bar** – A gradient progress bar fills up smoothly as you complete tasks, with a live percentage.
+- **Celebration Mode** – Hit 100% and a celebration banner pops up with falling confetti and a dancing 🎉.
+
+### 💾 Smart Behaviour
+- **Persistent Storage** – Tasks are saved in `localStorage`, so they stay even after refreshing or closing the browser.
+- **Dynamic Task Count** – Shows the total number of tasks with correct grammar ("1 Task", "3 Tasks").
+- **Input Validation** – Prevents adding empty or whitespace-only tasks.
+- **Auto Focus** – The input field is focused automatically when the app loads.
+- **Empty State** – A friendly message is shown when there are no tasks yet.
+
+### 🎨 UI & Accessibility
+- **Modern Dark Theme** – Clean, minimal interface with smooth hover and transition effects.
+- **Responsive Design** – Works nicely on desktop and mobile screens.
+- **Accessible** – ARIA labels on buttons and checkboxes, live announcement for the celebration, and animations respect the user's "reduce motion" setting.
 
 ## 🛠️ Tech Stack
 
-- React
-- JavaScript
-- CSS
-- Vite
+| Technology | Purpose |
+|------------|---------|
+| React | UI and component-based architecture |
+| JavaScript (ES6+) | App logic |
+| CSS3 | Styling, gradients and animations |
+| Vite | Fast development server and build tool |
+| localStorage | Saving tasks in the browser |
 
 ## 🚀 Getting Started
 
@@ -24,7 +44,7 @@ Follow these steps to run the project locally.
 
 ### Prerequisites
 
-- Node.js
+- [Node.js](https://nodejs.org/) (LTS version recommended)
 - npm
 
 ### Installation
@@ -53,8 +73,16 @@ Follow these steps to run the project locally.
    npm run dev
    ```
 
-5. Open the local URL provided by Vite in your browser.
+5. Open the local URL shown by Vite in your browser.
 
-## 🎯 Purpose
+## 🧠 What I Learned
 
-Built as a hands-on React project to practice component-based development, state management with `useState`, DOM references with `useRef`, and side effects with `useEffect`.
+Building this project helped me practice core React concepts:
+
+- **`useState`** – Managing the task list, input value and IDs.
+- **`useEffect`** – Syncing tasks with `localStorage` and auto-focusing the input on load.
+- **`useRef`** – Accessing the input element directly in the DOM.
+- **Derived values** – Calculating completed count, pending count and progress percentage from existing state instead of storing them separately.
+- **Conditional rendering** – Showing the Clear All button, empty state and celebration banner only when needed.
+- **Immutable updates** – Using `map` and `filter` to update state without mutating it.
+- **CSS animations** – Keyframes for the progress shine, confetti and pop-in effects.

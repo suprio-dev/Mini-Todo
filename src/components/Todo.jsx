@@ -110,7 +110,25 @@ export const Todo = () => {
             }}
           ></div>
         </div>
+        
       </div>
+
+      {/* condition ekhane: 100% hole true */}
+      {todos.length > 0 &&
+  todos.filter(({ isChecked }) => isChecked === true).length === todos.length && (
+    <div className="celebration" role="status" aria-live="polite">
+      <div className="confetti-wrap" aria-hidden="true">
+        {[...Array(14)].map((_, i) => (
+          <span key={i} className="confetti" />
+        ))}
+      </div>
+      <span className="celebration-emoji">🎉</span>
+      <div className="celebration-text">
+        <strong>All tasks done!</strong>
+        <small>You crushed it today. Take a break 😎</small>
+      </div>
+    </div>
+  )}
 
       <div className="todo-list-header">
         <h4>Your Tasks</h4>
