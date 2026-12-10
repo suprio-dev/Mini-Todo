@@ -46,9 +46,86 @@ export const Todo = () => {
         <button type="submit">+ Add Task</button>
       </form>
 
+      <div className="todo-stats">
+        <div className="stat-card stat-completed">
+          <span className="stat-icon">✔</span>
+          <div className="stat-info">
+            <span className="stat-number">
+              {todos.filter(({ isChecked }) => isChecked === true).length}
+            </span>
+            <span className="stat-label">Completed</span>
+          </div>
+        </div>
+
+        <div className="stat-card stat-pending">
+          <span className="stat-icon">⏳</span>
+          <div className="stat-info">
+            <span className="stat-number">
+              {todos.filter(({ isChecked }) => isChecked === false).length}
+            </span>
+            <span className="stat-label">Pending</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="progress-section">
+        <div className="progress-top">
+          <span className="progress-title">Progress</span>
+          <span className="progress-percent">
+            {todos.filter(({ isChecked }) => isChecked === true).length
+              ? ((todos.filter(({ isChecked }) => isChecked === true).length /
+                  todos.length) *
+                100).toFixed(0)
+              : "0"}
+            %
+          </span>
+        </div>
+        <div
+          className="progress-track"
+          role="progress"
+          aria-label="Task completion progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={todos.filter(({ isChecked }) => isChecked === true).length
+              ? (todos.filter(({ isChecked }) => isChecked === true).length /
+                  todos.length) *
+                100
+              : "0"}
+        >
+          <div
+            className="progress-fill"
+            style={{ width: `${todos.filter(({ isChecked }) => isChecked === true).length
+              ? (todos.filter(({ isChecked }) => isChecked === true).length /
+                  todos.length) *
+                100
+              : "0"}%` }}
+          ></div>
+        </div>
+      </div>
+
       <div className="todo-list-header">
         <h4>Your Tasks</h4>
-        <span className="task-count">{todos.length} Tasks</span>
+        <div className="list-header-actions">
+          <span className="task-count">
+            {todos.length === 1
+              ? `${todos.length} Task`
+              : `${todos.length} Tasks`}
+          </span>
+          {todos.length > 0 && (
+            <button
+              type="button"
+              className="clear-all-btn"
+              aria-label="Clear all tasks"
+              title="Clear all tasks"
+              onClick={() => {
+                setTodos([]);
+                localStorage.setItem("Todos", JSON.stringify(todos));
+              }}
+            >
+              🗑 Clear All
+            </button>
+          )}
+        </div>
       </div>
 
       <ul className="todo-list">
