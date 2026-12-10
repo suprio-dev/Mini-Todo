@@ -73,9 +73,11 @@ export const Todo = () => {
           <span className="progress-title">Progress</span>
           <span className="progress-percent">
             {todos.filter(({ isChecked }) => isChecked === true).length
-              ? ((todos.filter(({ isChecked }) => isChecked === true).length /
-                  todos.length) *
-                100).toFixed(0)
+              ? (
+                  (todos.filter(({ isChecked }) => isChecked === true).length /
+                    todos.length) *
+                  100
+                ).toFixed(0)
               : "0"}
             %
           </span>
@@ -86,19 +88,26 @@ export const Todo = () => {
           aria-label="Task completion progress"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={todos.filter(({ isChecked }) => isChecked === true).length
+          aria-valuenow={
+            todos.filter(({ isChecked }) => isChecked === true).length
               ? (todos.filter(({ isChecked }) => isChecked === true).length /
                   todos.length) *
                 100
-              : "0"}
+              : "0"
+          }
         >
           <div
             className="progress-fill"
-            style={{ width: `${todos.filter(({ isChecked }) => isChecked === true).length
-              ? (todos.filter(({ isChecked }) => isChecked === true).length /
-                  todos.length) *
-                100
-              : "0"}%` }}
+            style={{
+              width: `${
+                todos.filter(({ isChecked }) => isChecked === true).length
+                  ? (todos.filter(({ isChecked }) => isChecked === true)
+                      .length /
+                      todos.length) *
+                    100
+                  : "0"
+              }%`,
+            }}
           ></div>
         </div>
       </div>

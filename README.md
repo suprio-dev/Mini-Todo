@@ -58,13 +58,3 @@ Follow these steps to run the project locally.
 ## 🎯 Purpose
 
 Built as a hands-on React project to practice component-based development, state management with `useState`, DOM references with `useRef`, and side effects with `useEffect`.
-
-## 👨‍💻 Author
-
-**Suprio Adhikary**
-
-- GitHub: [@suprio-dev](https://github.com/suprio-dev)
-
----
-
-⭐ If you find this project useful, consider giving it a star!
