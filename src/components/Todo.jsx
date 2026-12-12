@@ -50,12 +50,12 @@ export const Todo = () => {
             <div className="character-progress">
               <div
                 className="character-progress-fill"
-                style={{ width: `${(input.length / 80) * 100}%` }}
+                style={{ width: `${(input.trim().length / 80) * 100}%` }}
               ></div>
             </div>
 
             <span className="character-count">
-              {input.length} / 80 characters
+              {input.trim().length} / 80 characters
             </span>
           </div>
         </div>

@@ -18,7 +18,7 @@ A clean, modern, and interactive Todo application built with **React** and **Vit
 
 ### 💾 Smart Behaviour
 - **Persistent Storage** – Tasks are saved in `localStorage`, so they stay even after refreshing or closing the browser.
-- **Dynamic Task Count** – Shows the total number of tasks with correct grammar ("1 Task", "3 Tasks").
+- **Dynamic Task Count** – Shows the total number of tasks.
 - **Input Validation** – Prevents adding empty or whitespace-only tasks.
 - **Auto Focus** – The input field is focused automatically when the app loads.
 - **Empty State** – A friendly message is shown when there are no tasks yet.
