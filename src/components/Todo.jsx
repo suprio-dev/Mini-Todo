@@ -5,6 +5,7 @@ export const Todo = () => {
   let [todos, setTodos] = useState(
     JSON.parse(localStorage.getItem("Todos")) || [],
   );
+  let [editing, setEditing] = useState(false);
   let [id, setId] = useState(0);
   let inputRef = useRef(null);
   useEffect(() => {
@@ -27,10 +28,28 @@ export const Todo = () => {
         className="todo-form"
         onSubmit={(e) => {
           e.preventDefault();
+          if (editing) {
+            if (!input.trim()) return;
+
+            let data = todos.find(({ isEdit }) => isEdit);
+            if (!data) return;
+
+            let editId = data.id;
+
+            setTodos((prev) => [
+              ...prev.filter(({ id }) => id !== editId),
+              { ...data, input: input, isEdit: false },
+            ]);
+
+            setInput("");
+            setEditing(false);
+            return;
+          }
+
           if (!input.trim()) return;
           setTodos((prev) => [
             ...prev,
-            { input: input, id: id, isChecked: false },
+            { input: input, id: id, isChecked: false, isEdit: false },
           ]);
           setId((prev) => prev + 1);
           setInput("");
@@ -196,6 +215,20 @@ export const Todo = () => {
               className="edit-btn"
               aria-label="Edit task"
               title="Edit task"
+              onClick={(e) => {
+                let Id = e.target.closest("li").id;
+                let data = todos.find(({ id }) => Number(Id) === id);
+
+                setTodos((prev) =>
+                  prev.map((todo) => ({
+                    ...todo,
+                    isEdit: todo.id === Number(Id),
+                  })),
+                );
+                setEditing(true);
+                setInput(data.input);
+                inputRef.current.focus();
+              }}
             >
               ✎
             </button>
