@@ -871,3 +871,41 @@ body {
     font-size: 15px;
   }
 }
+
+/* ================= EDIT BUTTON ================= */
+.todo-container .edit-btn {
+  margin-left: auto;
+  margin-right: -6px; /* delete button er kachakachi rakhar jonno */
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.12);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.todo-container .edit-btn:hover {
+  color: #1a0b2e;
+  background: #c084fc;
+  border-color: #c084fc;
+  transform: scale(1.08);
+}
+
+.todo-container .edit-btn:active {
+  transform: scale(0.94);
+}
+
+.todo-container .edit-btn:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
+}

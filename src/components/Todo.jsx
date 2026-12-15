@@ -192,6 +192,14 @@ export const Todo = () => {
             />
             <span className="task-text">{input}</span>
             <button
+              type="button"
+              className="edit-btn"
+              aria-label="Edit task"
+              title="Edit task"
+            >
+              ✎
+            </button>
+            <button
               className="delete-btn"
               aria-label="Delete task"
               title="Delete task"
