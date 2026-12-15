@@ -77,6 +77,21 @@ export const Todo = () => {
               {input.trim().length} / 80 characters
             </span>
           </div>
+
+          {editing && (
+            <button
+              type="button"
+              className="cancel-edit-btn"
+              aria-label="Cancel editing"
+              title="Cancel editing"
+              onClick={() => {
+                setEditing(false);
+                setInput("");
+              }}
+            >
+              ✕ Cancel edit
+            </button>
+          )}
         </div>
 
         <button type="submit">+ Add Task</button>
