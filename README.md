@@ -1,4 +1,4 @@
-# Mini-Todo ✦
+# nextup.dev ✦
 
 A clean, modern, and interactive Todo application built with **React** and **Vite** to make everyday task management simple, organized, and a little more fun. 🎉
 
