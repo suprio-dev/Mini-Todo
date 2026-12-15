@@ -20,7 +20,9 @@ export const Todo = () => {
     <div className="todo-container">
       <div className="todo-header">
         <span className="todo-icon">✦</span>
-        <h3>My Tasks</h3>
+        <h3 className="todo-brand">
+          nextup<span className="brand-dev">.dev</span>
+        </h3>
         <p>Organize your day, one task at a time.</p>
       </div>
 
@@ -94,7 +96,9 @@ export const Todo = () => {
           )}
         </div>
 
-        <button type="submit">+ Add Task</button>
+        <button type="submit" className={editing ? "update-btn" : ""}>
+          {editing ? "✔ Update" : "+ Add Task"}
+        </button>
       </form>
 
       <div className="todo-stats">
