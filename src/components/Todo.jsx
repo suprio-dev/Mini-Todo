@@ -17,11 +17,27 @@ export const Todo = () => {
   }, []);
 
   const playCompleteSound = () => {
-    const audio = new Audio("/sounds/complete.mp3");
+    const audio = new Audio(`${import.meta.env.BASE_URL}sounds/complete.mp3`);
     audio.volume = 0.4;
     audio.play();
   };
 
+  const playCelebrationSound = () => {
+    const audio = new Audio(
+      `${import.meta.env.BASE_URL}sounds/celebration.mp3`,
+    );
+    audio.volume = 0.5;
+    audio.play();
+  };
+
+  useEffect(() => {
+    if (
+      todos.length > 0 &&
+      todos.every(({ isChecked }) => isChecked === true)
+    ) {
+      playCelebrationSound();
+    }
+  }, [todos]);
   return (
     <div className="todo-container">
       <div className="todo-header">
