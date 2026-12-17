@@ -124,7 +124,7 @@ export const Todo = () => {
         <div className="todo-input-group">
           <input
             type="text"
-            placeholder="What needs to be done?"
+            placeholder="Plan your day..."
             value={input}
             ref={inputRef}
             maxLength={80}
