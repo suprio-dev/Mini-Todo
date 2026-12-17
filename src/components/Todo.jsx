@@ -1,4 +1,12 @@
+
 import { useEffect, useRef, useState } from "react";
+
+const typingPhrases = [
+  "Organize your day, one task at a time.",
+  "Turn your plans into progress.",
+  "Small steps. Big achievements.",
+  "Stay focused. Keep building.",
+];
 
 export const Todo = () => {
   let [input, setInput] = useState("");
@@ -8,6 +16,36 @@ export const Todo = () => {
   let [editing, setEditing] = useState(false);
   let [id, setId] = useState(0);
   let inputRef = useRef(null);
+
+  // Typing animation
+  let [typedText, setTypedText] = useState("");
+  let [phraseIndex, setPhraseIndex] = useState(0);
+  let [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = typingPhrases[phraseIndex];
+    let timeout;
+
+    if (!isDeleting && typedText === currentPhrase) {
+      timeout = setTimeout(() => {
+        setIsDeleting(true);
+      }, 1800);
+    } else if (isDeleting && typedText === "") {
+      setIsDeleting(false);
+      setPhraseIndex((prev) => (prev + 1) % typingPhrases.length);
+    } else {
+      timeout = setTimeout(() => {
+        setTypedText((prev) =>
+          isDeleting
+            ? prev.slice(0, -1)
+            : currentPhrase.slice(0, prev.length + 1),
+        );
+      }, isDeleting ? 35 : 55);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [typedText, phraseIndex, isDeleting]);
+
   useEffect(() => {
     localStorage.setItem("Todos", JSON.stringify(todos));
   }, [todos]);
@@ -38,6 +76,7 @@ export const Todo = () => {
       playCelebrationSound();
     }
   }, [todos]);
+
   return (
     <div className="todo-container">
       <div className="todo-header">
@@ -45,7 +84,10 @@ export const Todo = () => {
         <h3 className="todo-brand">
           nextup<span className="brand-dev">.dev</span>
         </h3>
-        <p>Organize your day, one task at a time.</p>
+        <p className="typing-tagline">
+          {typedText}
+          <span className="typing-cursor"></span>
+        </p>
       </div>
 
       <form

@@ -1117,3 +1117,33 @@ body {
     animation: none;
   }
 }
+
+
+/* Typing Animation */
+.typing-tagline {
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 17px;
+  background: currentColor;
+  animation: typingBlink 0.8s steps(2, start) infinite;
+}
+
+@keyframes typingBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+}
