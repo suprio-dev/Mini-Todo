@@ -16,6 +16,12 @@ export const Todo = () => {
     inputRef.current.focus();
   }, []);
 
+  const playCompleteSound = () => {
+    const audio = new Audio("/sounds/complete.mp3");
+    audio.volume = 0.4;
+    audio.play();
+  };
+
   return (
     <div className="todo-container">
       <div className="todo-header">
@@ -219,6 +225,9 @@ export const Todo = () => {
               checked={isChecked}
               aria-label="Mark task as done"
               onChange={(e) => {
+                if (e.target.checked) {
+                  playCompleteSound();
+                }
                 setTodos((prev) => {
                   return prev.map(({ input, id, isChecked }) => {
                     if (Number(e.target.id) !== id)
